@@ -1,0 +1,19 @@
+---
+extends: default
+
+rules:
+  # Stops complaining about missing the "---" header
+  document-start: disable
+  truthy: disable
+  empty-lines: disable
+
+  # Disables line length checks for long configuration strings
+  line-length: disable
+
+  # Tells yamllint to accept Windows (CRLF) line endings natively
+  new-lines: disable
+
+  indentation:
+    level: error
+    spaces: 2
+    indent-sequences: consistent
