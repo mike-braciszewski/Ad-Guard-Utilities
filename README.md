@@ -24,3 +24,7 @@ This project is intended to be safe as a public repository. Do not commit real A
 - Filter rule deduplication and normalization.
 - Webpage dependency discovery for strict DNS blocking setups.
 - Reports that explain why a rule or domain is probably required, redundant, or suspicious.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
