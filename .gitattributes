@@ -1,5 +1,5 @@
 #Default text handling
-*text=auto eol=lf
+* text=auto eol=lf
 
 # Windows scripts, if added later
 *.bat text eol=crlf
