@@ -1,29 +1,41 @@
-# AdGuard Home Companion Utilities
+## Abstract
 
-Small supplemental tools for people who already run and manage AdGuard Home. The utilities are intended to analyze inputs and produce suggestions that users can review and apply themselves.
+Companion utilities for reviewing, refining, and maintaining AdGuard-related lists and workflows.
 
-## Goals
+## Branch Conventions
 
-- Consolidate redundant custom filter rules into concise entries.
-- Analyze the domains a webpage calls while it loads.
-- Help identify candidate allowlist entries for normal rendering while keeping tracking and ads blocked.
-- Produce copyable reports and lists, not make changes to AdGuard Home directly.
+This repository follows a branch-based development workflow. All changes should be made on a dedicated branch and merged into main through a pull request.
 
-## Scope
+Branch names use one of the following prefixes to indicate their purpose:
 
-This is not an AdGuard Home control layer. It should not assume API access, credentials, live configuration updates, or ownership of a user's AdGuard setup.
+feature/ – New functionality or enhancements.
+bug/ – Bug fixes and defect resolution.
+chore/ – Maintenance tasks, refactoring, dependency updates, and other non-functional changes.
+admin/ – Repository administration, project configuration, documentation, and governance-related changes.
 
-For example, a filter de-duplication tool should accept a list, generate a cleaner suggested list, and leave it to the user to decide what to paste back into AdGuard Home.
+Using consistent branch naming helps keep the repository organized, simplifies code review, and provides a clear history of the project's evolution.
 
-## Privacy
+## Development
 
-This project is intended to be safe as a public repository. Do not commit real AdGuard Home exports, DNS logs, captured browsing traces, client names, LAN hostnames, or local network details.
+This project uses Python, `uv`, Ruff, pytest, pre-commit, and GitHub pull requests.
 
-## Initial Ideas
+To set up the local development environment:
 
-- Filter rule deduplication and normalization.
-- Webpage dependency discovery for strict DNS blocking setups.
-- Reports that explain why a rule or domain is probably required, redundant, or suspicious.
+```bash
+uv python pin 3.14
+uv sync
+pre-commit install
+pre-commit run --all-files
+```
+
+All changes should be made on a short-lived branch and merged into main through a pull request.
+
+Before opening a pull request, run:
+
+```bash
+pre-commit run --all-files
+pytest
+```
 
 ## License
 
