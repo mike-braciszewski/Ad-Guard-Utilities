@@ -13,6 +13,7 @@ authors = [
 dev = [
     "pre-commit>=4.3.0",
     "pytest>=9.1.1",
+    "ruff>=0.13.0",
 ]
 
 [tool.ruff]
