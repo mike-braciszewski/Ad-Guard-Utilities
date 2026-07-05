@@ -1,0 +1,49 @@
+on:
+  pull_request:
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  ruff-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set Up uv
+        id: uv-setup
+        uses: astral-sh/setup-uv@v8.2.0
+        with:
+          version: 0.11.26
+          enable-cache: "auto"
+
+      - name: uv Env Set Up
+        id: uv-env-setup
+        run: uv sync --locked
+
+      - name: Run ruff Check and Build Report
+        id: ruff-check-and-report
+        run: |
+          echo "### ⚠️ Ruff Lint Issues Found" > ruff-report.md
+          echo "\`\`\`text" >> ruff-report.md
+          set +e
+          uv run ruff check . >> ruff-report.md 2>&1
+          EXIT_CODE=$?
+          set -e
+          echo "\`\`\`" >> ruff-report.md
+          echo "exit_code=$EXIT_CODE" >> $GITHUB_OUTPUT
+
+      - name: Post PR Comment
+        id: pr-comment
+        if: ${{ steps.ruff-check-and-report.outputs.exit_code != "0" }}
+        uses: mshick/add-pr-comment@v2
+        with:
+          message-path: ruff-report.md
+          allow_repeats: false
+
+      - name: Fail on non-zero exit code
+        id: fail-job
+        if: ${{ steps.ruff-check-and-report.outputs.exit_code != "0" }}
+        run: exit ${{ steps.ruff-check-and-report.outputs.exit_code }}
